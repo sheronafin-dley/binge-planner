@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Binge Planner</title>
+  <meta name="description" content="Search any TV show and work out how long it takes to watch, season by season, at your own pace.">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#search-input">Skip to search</a>
+
+  <header class="app-header">
+    <div class="container">
+      <h1 class="app-title">Binge Planner</h1>
+      <p class="app-tagline mb-0">Pick a show, choose your seasons, set your daily watch time, and see the day you will finish.</p>
+    </div>
+  </header>
+
+  <main class="container py-4">
+
+    <!-- 1. Search -->
+    <section aria-labelledby="search-heading" class="mb-4">
+      <h2 id="search-heading" class="h4">Find a show</h2>
+      <form id="search-form" class="row g-2 align-items-end" novalidate>
+        <div class="col-12 col-sm">
+          <label for="search-input" class="form-label">Show title</label>
+          <input id="search-input" name="q" type="search" class="form-control form-control-lg"
+                 placeholder="e.g. Severance" autocomplete="off" aria-describedby="search-help" required>
+          <div id="search-help" class="form-text">Type a title and press Enter or choose Search.</div>
+        </div>
+        <div class="col-12 col-sm-auto">
+          <button type="submit" class="btn btn-accent btn-lg w-100">Search</button>
+        </div>
+      </form>
+
+      <div id="search-status" class="status-area mt-3" role="status" aria-live="polite"></div>
+      <ul id="results" class="result-list list-unstyled mt-2 mb-0" aria-label="Search results"></ul>
+    </section>
+
+    <!-- 2. Planner (hidden until a show is chosen) -->
+    <section id="planner" aria-labelledby="show-title" class="planner" hidden>
+      <article class="show-card mb-4">
+        <div id="show-poster" class="show-poster" aria-hidden="false"></div>
+        <div class="show-info">
+          <h2 id="show-title" class="h3 mb-1" tabindex="-1"></h2>
+          <p id="show-meta" class="text-body-secondary mb-2"></p>
+          <p id="show-summary" class="mb-0"></p>
+        </div>
+      </article>
+
+      <div id="episodes-status" class="status-area mb-3" role="status" aria-live="polite"></div>
+
+      <div id="planner-body" hidden>
+        <!-- Pace controls -->
+        <form id="pace-form" class="pace-panel mb-4" aria-labelledby="pace-heading" novalidate>
+          <h3 id="pace-heading" class="h5">Your pace</h3>
+          <div class="row g-3">
+            <div class="col-12 col-sm-6">
+              <label for="minutes-per-day" class="form-label">Minutes you can watch per day</label>
+              <input id="minutes-per-day" type="number" class="form-control" min="10" max="1440" step="5" value="120" inputmode="numeric" aria-describedby="minutes-help">
+              <div id="minutes-help" class="form-text">Between 10 and 1440 minutes.</div>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label for="start-date" class="form-label">Start date</label>
+              <input id="start-date" type="date" class="form-control">
+            </div>
+          </div>
+        </form>
+
+        <!-- Results of the calculation -->
+        <section aria-labelledby="summary-heading" class="mb-4">
+          <h3 id="summary-heading" class="h5">Your plan</h3>
+          <dl id="plan-stats" class="stat-grid">
+            <div class="stat"><dt>Seasons chosen</dt><dd id="stat-seasons">0</dd></div>
+            <div class="stat"><dt>Episodes</dt><dd id="stat-episodes">0</dd></div>
+            <div class="stat"><dt>Total watch time</dt><dd id="stat-runtime">0 min</dd></div>
+            <div class="stat"><dt>Days to finish</dt><dd id="stat-days">0</dd></div>
+            <div class="stat stat-wide"><dt>Finish date</dt><dd id="stat-finish">—</dd></div>
+          </dl>
+          <p id="plan-sentence" class="plan-sentence" aria-live="polite"></p>
+          <p id="plan-note" class="form-text"></p>
+        </section>
+
+        <!-- Canvas graphic + text equivalent -->
+        <section aria-labelledby="chart-heading" class="mb-4">
+          <h3 id="chart-heading" class="h5">Watch time by season</h3>
+          <figure class="chart-figure mb-3">
+            <div class="chart-wrap">
+              <canvas id="season-chart" role="img" aria-describedby="season-table-caption" aria-label="Bar chart of watch time per season"></canvas>
+            </div>
+            <figcaption class="form-text">
+              Bars show hours of viewing per season. <span class="legend-chip legend-on"></span> chosen
+              <span class="legend-chip legend-off"></span> not chosen. The table below gives the same numbers as text.
+            </figcaption>
+          </figure>
+
+          <div class="d-flex flex-wrap gap-2 mb-2">
+            <button type="button" id="select-all" class="btn btn-outline-secondary btn-sm">Select all seasons</button>
+            <button type="button" id="select-none" class="btn btn-outline-secondary btn-sm">Clear selection</button>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table table-sm align-middle season-table">
+              <caption id="season-table-caption">Episodes and watch time for each season. Tick a season to include it in your plan.</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Include</th>
+                  <th scope="col">Season</th>
+                  <th scope="col" class="text-end">Episodes</th>
+                  <th scope="col" class="text-end">Watch time</th>
+                </tr>
+              </thead>
+              <tbody id="season-rows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Episode list for chosen seasons -->
+        <section aria-labelledby="episodes-heading">
+          <h3 id="episodes-heading" class="h5">Episodes in your plan</h3>
+          <p id="episodes-empty" class="text-body-secondary" hidden>Choose at least one season to see its episodes.</p>
+          <div class="table-responsive episode-scroll" tabindex="0" role="region" aria-labelledby="episodes-heading">
+            <table class="table table-sm table-striped episode-table">
+              <thead>
+                <tr>
+                  <th scope="col">Episode</th>
+                  <th scope="col">Title</th>
+                  <th scope="col" class="text-end">Minutes</th>
+                  <th scope="col">Aired</th>
+                </tr>
+              </thead>
+              <tbody id="episode-rows"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p class="mb-0">
+        Show data and images provided by
+        <a href="https://www.tvmaze.com/" target="_blank" rel="noopener">TVmaze.com</a>
+        under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.
+        See the <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener">TVmaze API documentation and terms</a>.
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
