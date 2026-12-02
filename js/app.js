@@ -163,6 +163,10 @@ function formatLongDate(date) {
   return date.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
 }
 
+function formatShortDate(date) {
+  return date.toLocaleDateString(undefined, { weekday: 'short', year: 'numeric', month: 'short', day: 'numeric' });
+}
+
 function plural(n, word) { return `${n} ${word}${n === 1 ? '' : 's'}`; }
 
 /** Poster or thumbnail with a text fallback when the image is missing or fails to load. */
@@ -376,7 +380,7 @@ function renderPlanner() {
   els.statEpisodes.textContent = String(plan.episodes);
   els.statRuntime.textContent = formatMinutes(plan.minutes);
   els.statDays.textContent = String(plan.days);
-  els.statFinish.textContent = plan.finish ? formatLongDate(plan.finish) : '—';
+  els.statFinish.textContent = plan.finish ? formatShortDate(plan.finish) : '—';
 
   if (plan.days > 0) {
     els.sentence.textContent =
