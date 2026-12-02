@@ -220,4 +220,8 @@ main { flex: 1 0 auto; }
 }
 .episode-table { margin: 0; }
 .episode-table thead th { position: sticky; top: 0; background: #ece9f5; z-index: 1; }
+/* Keep episode codes, minutes and dates on one line so dates do not split on phones */
+.episode-table td:first-child,
+.episode-table td:nth-child(3),
+.episode-table td:last-child { white-space: nowrap; }
 .estimated { font-style: italic; }
