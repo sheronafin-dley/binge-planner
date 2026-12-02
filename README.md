@@ -4,6 +4,9 @@ A small web app for TV viewers who want to know how long a show will take to wat
 
 Built for CS318 Dynamic Websites and Applications, Assignment 3 (JavaScript and APIs).
 
+**Live site:** <https://sheronafin-dley.github.io/binge-planner/>
+**Source code:** <https://github.com/sheronafin-dley/binge-planner>
+
 ## Features
 
 - **Search** TVmaze by title. Each result shows the premiere year, language, genres, status and network so similar titles can be told apart.
