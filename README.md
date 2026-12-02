@@ -51,7 +51,7 @@ No build step and no API key are needed. The app needs an internet connection (T
 
 | File | What it shows |
 | --- | --- |
-| `docs/images/wireframe.png` | Wireframe of the interface |
+| `docs/images/wireframe.jpg` | Wireframe of the interface |
 | `docs/images/data-flow-diagram.png` | User action, API requests, response and screen update |
 | `docs/images/desktop-plan-chart-table.jpg` | Finished interface at desktop width |
 | `docs/images/phone-error-with-retry.jpg` | Error state with Try again on a phone |
