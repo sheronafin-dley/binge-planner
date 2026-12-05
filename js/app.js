@@ -501,10 +501,10 @@ function drawChart() {
   ctx.clearRect(0, 0, cssW, cssH);
 
   const css = getComputedStyle(document.documentElement);
-  const colorOn = css.getPropertyValue('--bp-bar-on').trim() || '#4b3fa8';
-  const colorOff = css.getPropertyValue('--bp-bar-off').trim() || '#c9c6d8';
-  const colorGrid = css.getPropertyValue('--bp-grid').trim() || '#e3e0ea';
-  const ink = css.getPropertyValue('--bp-ink').trim() || '#1d2433';
+  const colorOn = css.getPropertyValue('--bp-bar-on').trim() || '#0e7c7b';
+  const colorOff = css.getPropertyValue('--bp-bar-off').trim() || '#c3d4d3';
+  const colorGrid = css.getPropertyValue('--bp-grid').trim() || '#dde7e6';
+  const ink = css.getPropertyValue('--bp-ink').trim() || '#14262b';
 
   const pad = { left: 48, right: 10, top: 14, bottom: 30 };
   const plotW = cssW - pad.left - pad.right;

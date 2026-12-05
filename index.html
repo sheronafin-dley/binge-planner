@@ -24,16 +24,14 @@
     <!-- 1. Search -->
     <section aria-labelledby="search-heading" class="mb-4">
       <h2 id="search-heading" class="h4">Find a show</h2>
-      <form id="search-form" class="row g-2 align-items-end" novalidate>
-        <div class="col-12 col-sm">
-          <label for="search-input" class="form-label">Show title</label>
-          <input id="search-input" name="q" type="search" class="form-control form-control-lg"
+      <form id="search-form" novalidate>
+        <label for="search-input" class="form-label">Show title</label>
+        <div class="input-group input-group-lg">
+          <input id="search-input" name="q" type="search" class="form-control"
                  placeholder="e.g. Severance" autocomplete="off" aria-describedby="search-help" required>
-          <div id="search-help" class="form-text">Type a title and press Enter or choose Search.</div>
+          <button type="submit" class="btn btn-accent px-4">Search</button>
         </div>
-        <div class="col-12 col-sm-auto">
-          <button type="submit" class="btn btn-accent btn-lg w-100">Search</button>
-        </div>
+        <div id="search-help" class="form-text">Type a title and press Enter or choose Search.</div>
       </form>
 
       <div id="search-status" class="status-area mt-3" role="status" aria-live="polite"></div>

@@ -1,16 +1,16 @@
 /* Binge Planner - custom styles layered on top of Bootstrap 5 */
 
 :root {
-  --bp-ink: #1d2433;
-  --bp-bg: #f6f4ef;
+  --bp-ink: #14262b;
+  --bp-bg: #f1f6f5;
   --bp-panel: #ffffff;
-  --bp-header: #231f3d;
-  --bp-accent: #e0891a;
-  --bp-accent-dark: #b86b0a;
-  --bp-bar-on: #4b3fa8;
-  --bp-bar-off: #c9c6d8;
-  --bp-grid: #e3e0ea;
-  --bp-border: #d9d5e3;
+  --bp-header: #12343b;
+  --bp-accent: #ef6f4a;
+  --bp-accent-dark: #c4532f;
+  --bp-bar-on: #0e7c7b;
+  --bp-bar-off: #c3d4d3;
+  --bp-grid: #dde7e6;
+  --bp-border: #cfdcdb;
 }
 
 body {
@@ -43,21 +43,21 @@ main { flex: 1 0 auto; }
   padding: 1.75rem 0;
 }
 .app-title { font-weight: 700; letter-spacing: 0.01em; margin-bottom: 0.25rem; }
-.app-tagline { color: #d8d4ef; max-width: 46rem; }
+.app-tagline { color: #cfe3e2; max-width: 46rem; }
 
 .app-footer {
   background: var(--bp-header);
-  color: #d8d4ef;
+  color: #cfe3e2;
   padding: 1rem 0;
   font-size: 0.9rem;
 }
-.app-footer a { color: #ffd596; }
+.app-footer a { color: #ffc9b8; }
 
 /* ---------- Buttons & focus ---------- */
 .btn-accent {
   background: var(--bp-accent);
   border-color: var(--bp-accent);
-  color: #1d1300;
+  color: #2a0d03;
   font-weight: 600;
 }
 .btn-accent:hover, .btn-accent:focus-visible {
@@ -108,7 +108,7 @@ main { flex: 1 0 auto; }
   cursor: pointer;
   transition: border-color 0.15s, box-shadow 0.15s;
 }
-.result-card:hover { border-color: var(--bp-bar-on); box-shadow: 0 2px 8px rgba(35, 31, 61, 0.12); }
+.result-card:hover { border-color: var(--bp-bar-on); box-shadow: 0 2px 8px rgba(18, 52, 59, 0.14); }
 .result-card[aria-current="true"] { border-color: var(--bp-bar-on); box-shadow: inset 0 0 0 2px var(--bp-bar-on); }
 .result-thumb, .result-thumb-fallback {
   flex: 0 0 56px;
@@ -118,11 +118,11 @@ main { flex: 1 0 auto; }
   object-fit: cover;
 }
 .result-title { font-weight: 600; display: block; }
-.result-meta { font-size: 0.88rem; color: #4d5468; display: block; }
+.result-meta { font-size: 0.88rem; color: #41595c; display: block; }
 
 .thumb-fallback, .result-thumb-fallback, .poster-fallback {
-  background: #e5e2ef;
-  color: #4d5468;
+  background: #dbe8e7;
+  color: #41595c;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -180,7 +180,7 @@ main { flex: 1 0 auto; }
   border-radius: 0.6rem;
   padding: 0.6rem 0.8rem;
 }
-.stat dt { font-size: 0.78rem; font-weight: 500; color: #4d5468; text-transform: uppercase; letter-spacing: 0.04em; }
+.stat dt { font-size: 0.78rem; font-weight: 500; color: #41595c; text-transform: uppercase; letter-spacing: 0.04em; }
 .stat dd { margin: 0; font-size: 1.35rem; font-weight: 700; color: var(--bp-bar-on); overflow-wrap: anywhere; }
 .stat-wide { grid-column: span 2; }
 @media (min-width: 768px) { .stat-wide { grid-column: span 1; } }
@@ -207,9 +207,9 @@ main { flex: 1 0 auto; }
 .legend-off { background: var(--bp-bar-off); }
 
 /* ---------- Tables ---------- */
-.season-table caption { caption-side: top; font-size: 0.9rem; color: #4d5468; padding-left: 0; }
+.season-table caption { caption-side: top; font-size: 0.9rem; color: #41595c; padding-left: 0; }
 .season-table input[type="checkbox"] { width: 1.25rem; height: 1.25rem; }
-.season-table tr.is-off td { color: #6b7185; }
+.season-table tr.is-off td { color: #5b7174; }
 
 .episode-scroll {
   max-height: 22rem;
@@ -219,9 +219,13 @@ main { flex: 1 0 auto; }
   border-radius: 0.6rem;
 }
 .episode-table { margin: 0; }
-.episode-table thead th { position: sticky; top: 0; background: #ece9f5; z-index: 1; }
+.episode-table thead th { position: sticky; top: 0; background: #e0eeed; z-index: 1; }
 /* Keep episode codes, minutes and dates on one line so dates do not split on phones */
 .episode-table td:first-child,
 .episode-table td:nth-child(3),
 .episode-table td:last-child { white-space: nowrap; }
 .estimated { font-style: italic; }
+
+/* Match checkboxes and form focus to the teal theme */
+.form-check-input:checked { background-color: var(--bp-bar-on); border-color: var(--bp-bar-on); }
+.form-control:focus { border-color: var(--bp-bar-on); box-shadow: 0 0 0 0.2rem rgba(14, 124, 123, 0.25); }
